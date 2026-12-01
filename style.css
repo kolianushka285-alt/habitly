@@ -1,0 +1,247 @@
+
+/* =========================
+   HABITLY - CSS STYLING
+   CodGen Week 1 Project
+========================= */
+
+/* 1. CSS Variables */
+
+:root {
+    --navy: #0B1F3A;
+    --teal: #14B8A6;
+    --background: #F8FAFC;
+    --white: #FFFFFF;
+    --text: #334155;
+    --muted: #64748B;
+    --shadow: 0 4px 15px rgba(11, 31, 58, 0.08);
+
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+
+    --radius: 12px;
+}
+
+/* 2. General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* 3. Header */
+
+header {
+    background: var(--navy);
+    color: var(--white);
+    padding: var(--space-3) 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    border-bottom: 5px solid var(--teal);
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+header p {
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+/* 4. Main Section */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: var(--space-5) 6%;
+}
+
+h2 {
+    color: var(--navy);
+    font-size: 24px;
+    margin-bottom: var(--space-3);
+}
+
+/* 5. Summary Cards */
+
+.summary {
+    margin-bottom: var(--space-5);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+}
+
+.stat-card {
+    background: var(--white);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: var(--space-1);
+}
+
+.stat-card p {
+    color: var(--navy);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* 6. Habit Section */
+
+.habits {
+    margin-top: var(--space-5);
+}
+
+.section-description {
+    color: var(--muted);
+    margin-top: -16px;
+    margin-bottom: var(--space-3);
+}
+
+/* 7. Habit Cards Grid */
+
+.habit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-3);
+}
+
+.habit-card {
+    background: var(--white);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #E2E8F0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.habit-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(11, 31, 58, 0.12);
+}
+
+.habit-icon {
+    font-size: 36px;
+    margin-bottom: var(--space-1);
+}
+
+.habit-card h3 {
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: var(--space-1);
+}
+
+.habit-card p {
+    color: var(--muted);
+    margin-bottom: var(--space-2);
+}
+
+.habit-card span {
+    display: block;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+}
+
+/* 8. Complete Button */
+
+.habit-card button {
+    width: 100%;
+    padding: 12px;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.habit-card button:hover {
+    background: var(--navy);
+}
+
+/* 9. Footer */
+
+footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: var(--space-3);
+    margin-top: var(--space-5);
+    font-size: 14px;
+}
+
+/* 10. Tablet Responsive Design */
+
+@media (max-width: 768px) {
+
+    main {
+        padding: var(--space-3);
+    }
+
+  
+
+    header {
+        padding: var(--space-3);
+    }
+}
+
+/* 11. Mobile Responsive Design */
+
+@media (max-width: 480px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .habit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    main {
+        padding: var(--space-2);
+    }
+}
