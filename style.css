@@ -1,9 +1,4 @@
 
-/* ==========================================
-   HABITLY - CODGEN WEEK 2
-   Complete Responsive Styling
-========================================== */
-
 :root {
   --navy: #0B1F3A;
   --teal: #14B8A6;
@@ -13,9 +8,7 @@
   --text: #1E293B;
   --muted: #64748B;
   --border: #E2E8F0;
-  --danger: #E11D48;
-  --success-bg: #CCFBF1;
-  --shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+  --danger: #EF4444;
 }
 
 * {
@@ -29,412 +22,340 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  min-height: 100vh;
-}
-
-button,
-input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .container {
   width: 90%;
-  max-width: 1150px;
-  margin: 0 auto;
+  max-width: 1100px;
+  margin: auto;
 }
 
-/* Header */
-
+/* HEADER */
 .site-header {
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
-  padding: 20px 0;
-  margin-bottom: 30px;
+  background: var(--navy);
+  color: white;
+  padding: 22px 0;
 }
 
 .header-inner {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 15px;
 }
 
 .logo {
-  color: var(--navy);
   font-size: 28px;
-  font-weight: 700;
-}
-
-.logo-icon {
-  margin-right: 5px;
+  font-weight: 800;
 }
 
 .today {
-  color: var(--muted);
+  color: #CBD5E1;
   font-size: 14px;
 }
 
-/* Summary Cards */
+/* DAILY QUOTE */
+.quote-card {
+  margin: 30px 0;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0B1F3A, #164E63);
+  color: white;
+  box-shadow: 0 8px 25px rgba(11,31,58,0.12);
+}
 
+.quote-label {
+  color: #5EEAD4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+#quote-text {
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+#quote-author {
+  color: #CBD5E1;
+  font-size: 14px;
+}
+
+/* SUMMARY */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-bottom: 30px;
+  gap: 18px;
+  margin: 25px 0 35px;
 }
 
 .stat-card {
   background: var(--card);
   padding: 22px;
-  border-radius: 16px;
-  box-shadow: var(--shadow);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
   border: 1px solid var(--border);
 }
 
 .stat-label {
   color: var(--muted);
   font-size: 14px;
-  margin-bottom: 8px;
 }
 
 .stat-value {
-  font-size: 30px;
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 800;
   color: var(--navy);
+  margin-top: 5px;
 }
 
-/* Daily Quote */
+/* SECTION TITLE */
+.section-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
 
-.quote-card {
-  background: linear-gradient(135deg, #E6FFFB, #F0FDFA);
-  border: 1px solid #99F6E4;
+/* ADD HABIT */
+.add-habit-section {
+  background: white;
+  padding: 24px;
   border-radius: 16px;
-  padding: 22px;
+  border: 1px solid var(--border);
   margin-bottom: 30px;
 }
-
-#quote-text {
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--navy);
-}
-
-#quote-author {
-  text-align: right;
-  color: var(--muted);
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-/* Section Heading */
-
-.section-title {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 20px;
-}
-
-/* Add Habit Form */
 
 #habit-form {
-  background: var(--card);
-  padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  margin-bottom: 30px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 #habit-input {
-  width: 100%;
-  padding: 14px 16px;
+  flex: 1;
+  min-width: 180px;
+  padding: 13px 15px;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #FFFFFF;
-  color: var(--text);
-  font-size: 16px;
+  border-radius: 9px;
+  font-size: 15px;
   outline: none;
-  margin-bottom: 15px;
-  transition: all 0.2s ease;
 }
 
 #habit-input:focus {
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+  box-shadow: 0 0 0 3px rgba(20,184,166,0.12);
 }
 
-#habit-input::placeholder {
-  color: #94A3B8;
-}
-
-/* Emoji Picker */
-
+/* EMOJI PICKER */
 .emoji-picker {
   display: flex;
   align-items: center;
+  gap: 8px;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 16px;
+  margin: 15px 0;
 }
 
 .emoji-option {
-  background: #F8FAFC;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 13px;
+  background: white;
+  border-radius: 9px;
+  padding: 8px 11px;
   font-size: 21px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.emoji-option:hover,
+.emoji-option.selected {
+  border-color: var(--teal);
+  background: #CCFBF1;
+}
+
+/* BUTTONS */
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.emoji-option:hover {
-  background: #CCFBF1;
-  transform: translateY(-2px);
-}
-
-.emoji-option.selected {
-  background: #CCFBF1;
-  border: 2px solid var(--teal);
-}
-
-/* Add Habit Button */
-
-#habit-form button[type="submit"] {
-  width: 100%;
+.add-btn {
   background: var(--teal);
   color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 15px;
-  font-size: 17px;
-  font-weight: 700;
 }
 
-#habit-form button[type="submit"]:hover {
+.add-btn:hover {
   background: var(--teal-dark);
   transform: translateY(-2px);
 }
 
-/* Form Message */
-
 #form-message {
+  margin-top: 12px;
   font-size: 14px;
-  margin-top: 10px;
 }
 
-/* Habit Grid */
-
+/* HABIT CARDS */
 .habit-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
   margin-bottom: 40px;
 }
-
-/* Habit Card */
 
 .habit-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 25px;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+  transition: 0.2s;
 }
 
 .habit-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+}
+
+.habit-card.completed {
+  border-color: var(--teal);
 }
 
 .habit-emoji {
-  width: 68px;
-  height: 68px;
-  background: #F1F5F9;
-  border-radius: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 34px;
-  margin-bottom: 18px;
+  font-size: 30px;
+  margin-bottom: 10px;
 }
 
 .habit-name {
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--navy);
-  margin-bottom: 10px;
-  overflow-wrap: anywhere;
 }
 
 .habit-streak {
+  font-size: 13px;
   color: var(--muted);
-  font-size: 15px;
-  margin-bottom: 18px;
+  margin: 7px 0 15px;
 }
 
-/* Complete Button */
-
-.btn {
-  width: 100%;
+/* COMPLETE BUTTON */
+.complete-btn {
   background: var(--teal);
   color: white;
   border: none;
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 16px;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-size: 14px;
   font-weight: 700;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: all 0.2s ease;
 }
 
-.btn:hover {
+.complete-btn:hover {
   background: var(--teal-dark);
   transform: translateY(-2px);
 }
 
-.btn.is-completed {
-  background: #0F9488;
+.complete-btn.is-completed {
+  background: #DCFCE7;
+  color: #166534;
 }
 
-/* Completed Card */
-
-.habit-card.completed {
-  border: 1px solid #99F6E4;
-  background: #F0FDFA;
-}
-
-.habit-card.completed .habit-emoji {
-  background: var(--success-bg);
-}
-
-/* Delete Button */
-
+/* DELETE BUTTON */
 .delete-btn {
-  display: inline-block;
-  width: 100%;
-  margin-top: 12px;
-  padding: 11px 15px;
-  background: #FFF1F2;
-  color: var(--danger);
-  border: 1px solid #FECDD3;
-  border-radius: 10px;
+  background: #FEE2E2;
+  color: #B91C1C;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 16px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 5px;
+  transition: all 0.2s ease;
 }
 
 .delete-btn:hover {
-  background: #FFE4E6;
-  border-color: var(--danger);
+  background: #FECACA;
+  transform: translateY(-2px);
 }
 
-/* Empty Message */
-
+/* EMPTY MESSAGE */
 .empty-message {
   grid-column: 1 / -1;
-  background: white;
-  border-radius: 15px;
-  padding: 30px;
   text-align: center;
+  padding: 35px 15px;
   color: var(--muted);
-  border: 1px dashed var(--border);
+  background: white;
+  border: 1px dashed #CBD5E1;
+  border-radius: 15px;
 }
 
-/* Footer */
-
+/* FOOTER */
 .site-footer {
   text-align: center;
-  padding: 25px 15px;
+  padding: 25px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   border-top: 1px solid var(--border);
-  margin-top: 30px;
 }
 
-.site-footer a {
-  color: var(--teal-dark);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.site-footer a:hover {
-  text-decoration: underline;
-}
-
-/* Tablet Responsive */
-
-@media (max-width: 900px) {
-  .habit-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stats {
-    gap: 12px;
-  }
-}
-
-/* Mobile Responsive */
-
-@media (max-width: 600px) {
+/* TABLET */
+@media (max-width: 768px) {
   .container {
     width: 92%;
   }
 
-  .site-header {
-    padding: 15px 0;
-  }
-
-  .logo {
-    font-size: 23px;
-  }
-
-  .today {
-    font-size: 12px;
-  }
-
   .stats {
     grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .stat-card {
-    padding: 17px;
-  }
-
-  .stat-value {
-    font-size: 25px;
   }
 
   .habit-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
 
-  .habit-card {
+  .header-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #quote-text {
+    font-size: 18px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .quote-card {
     padding: 20px;
   }
 
-  .section-title {
-    font-size: 21px;
+  .add-habit-section {
+    padding: 17px;
   }
 
   #habit-form {
-    padding: 16px;
+    flex-direction: column;
   }
 
-  .emoji-picker {
-    gap: 8px;
+  #habit-input,
+  .add-btn {
+    width: 100%;
   }
 
-  .emoji-option {
-    padding: 9px 11px;
+  .habit-card {
+    padding: 18px;
   }
 
-  .quote-card {
-    padding: 17px;
+  .complete-btn,
+  .delete-btn {
+    padding: 11px 14px;
+    font-size: 13px;
   }
 }
