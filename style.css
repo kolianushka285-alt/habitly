@@ -1,247 +1,237 @@
-
-/* =========================
-   HABITLY - CSS STYLING
-   CodGen Week 1 Project
-========================= */
-
-/* 1. CSS Variables */
+/* ==========================================================
+   Habitly - Week 1 (finished)
+   Colors and spacing live in :root so you can reuse them.
+   ========================================================== */
 
 :root {
-    --navy: #0B1F3A;
-    --teal: #14B8A6;
-    --background: #F8FAFC;
-    --white: #FFFFFF;
-    --text: #334155;
-    --muted: #64748B;
-    --shadow: 0 4px 15px rgba(11, 31, 58, 0.08);
+  /* Colors */
+  --navy: #0B1F3A;
+  --teal: #14B8A6;
+  --teal-dark: #0F9488;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #64748B;
 
-    --space-1: 8px;
-    --space-2: 16px;
-    --space-3: 24px;
-    --space-4: 32px;
-    --space-5: 40px;
+  /* Spacing scale (multiples of 8px) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
 
-    --radius: 12px;
+  /* Shape and shadow */
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(11, 31, 58, 0.08);
+  --shadow-hover: 0 8px 24px rgba(11, 31, 58, 0.14);
 }
 
-/* 2. General Styling */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* ---------- Reset and base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-    font-family: 'Inter', Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.6;
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
-
-/* 3. Header */
-
-header {
-    background: var(--navy);
-    color: var(--white);
-    padding: var(--space-3) 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-    border-bottom: 5px solid var(--teal);
-}
-
-header h1 {
-    font-size: 30px;
-    font-weight: 700;
-}
-
-header p {
-    color: #CBD5E1;
-    font-size: 14px;
-}
-
-/* 4. Main Section */
 
 main {
-    max-width: 1200px;
-    margin: auto;
-    padding: var(--space-5) 6%;
+  flex: 1;
 }
 
-h2 {
-    color: var(--navy);
-    font-size: 24px;
-    margin-bottom: var(--space-3);
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--space-2);
 }
 
-/* 5. Summary Cards */
-
-.summary {
-    margin-bottom: var(--space-5);
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: var(--space-3) 0;
+  border-bottom: 4px solid var(--teal);
 }
 
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-2);
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.today {
+  margin: 0;
+  color: #CBD5E1;
+  font-size: 0.95rem;
+}
+
+/* ---------- Summary stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
 }
 
 .stat-card {
-    background: var(--white);
-    padding: var(--space-3);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    border-left: 4px solid var(--teal);
-    transition: transform 0.3s ease;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-3);
+  border-top: 4px solid var(--teal);
 }
 
-.stat-card:hover {
-    transform: translateY(-5px);
+.stat-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
-.stat-card h3 {
-    color: var(--muted);
-    font-size: 15px;
-    margin-bottom: var(--space-1);
+.stat-value {
+  margin: var(--space-1) 0 0;
+  color: var(--navy);
+  font-size: 1.75rem;
+  font-weight: 700;
 }
 
-.stat-card p {
-    color: var(--navy);
-    font-size: 28px;
-    font-weight: 700;
+/* ---------- Habit cards ---------- */
+.section-title {
+  margin: 0 0 var(--space-2);
+  color: var(--navy);
+  font-size: 1.25rem;
 }
-
-/* 6. Habit Section */
-
-.habits {
-    margin-top: var(--space-5);
-}
-
-.section-description {
-    color: var(--muted);
-    margin-top: -16px;
-    margin-bottom: var(--space-3);
-}
-
-/* 7. Habit Cards Grid */
 
 .habit-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: var(--space-3);
+  display: grid;
+  /* One line makes the grid responsive: as many 240px+ columns as fit */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
 }
 
 .habit-card {
-    background: var(--white);
-    padding: var(--space-3);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    border: 1px solid #E2E8F0;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .habit-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(11, 31, 58, 0.12);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
 }
 
-.habit-icon {
-    font-size: 36px;
-    margin-bottom: var(--space-1);
+.habit-emoji {
+  font-size: 2rem;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border-radius: var(--radius);
 }
 
-.habit-card h3 {
-    color: var(--navy);
-    font-size: 20px;
-    margin-bottom: var(--space-1);
+.habit-name {
+  margin: var(--space-1) 0 0;
+  color: var(--navy);
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
-.habit-card p {
-    color: var(--muted);
-    margin-bottom: var(--space-2);
+.habit-streak {
+  margin: 0 0 var(--space-1);
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
-.habit-card span {
-    display: block;
-    color: var(--teal);
-    font-weight: 600;
-    margin-bottom: var(--space-2);
+/* ---------- Button ---------- */
+.btn {
+  margin-top: auto; /* pushes the button to the bottom so all cards line up */
+  width: 100%;
+  min-height: 44px; /* easy to tap on a phone */
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--teal);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
 }
 
-/* 8. Complete Button */
-
-.habit-card button {
-    width: 100%;
-    padding: 12px;
-    background: var(--teal);
-    color: var(--white);
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s ease;
+.btn:hover {
+  background: var(--teal-dark);
 }
 
-.habit-card button:hover {
-    background: var(--navy);
+.btn:active {
+  transform: scale(0.98);
 }
 
-/* 9. Footer */
-
-footer {
-    background: var(--navy);
-    color: var(--white);
-    text-align: center;
-    padding: var(--space-3);
-    margin-top: var(--space-5);
-    font-size: 14px;
+.btn:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
 }
 
-/* 10. Tablet Responsive Design */
-
-@media (max-width: 768px) {
-
-    main {
-        padding: var(--space-3);
-    }
-
-  
-
-    header {
-        padding: var(--space-3);
-    }
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy);
+  color: #CBD5E1;
+  text-align: center;
+  padding: var(--space-3) var(--space-2);
+  font-size: 0.9rem;
 }
 
-/* 11. Mobile Responsive Design */
+.site-footer p {
+  margin: 0;
+}
 
-@media (max-width: 480px) {
+.site-footer a {
+  color: var(--teal);
+  text-decoration: none;
+}
 
-    header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+.site-footer a:hover {
+  text-decoration: underline;
+}
 
-    header h1 {
-        font-size: 26px;
-    }
+/* ---------- Responsive ---------- */
+/* Tablet and up: stats sit side by side */
+@media (min-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
+  .container {
+    padding: 0 var(--space-4);
+  }
 
-    .habit-grid {
-        grid-template-columns: 1fr;
-    }
-
-    h2 {
-        font-size: 21px;
-    }
-
-    main {
-        padding: var(--space-2);
-    }
+  .logo {
+    font-size: 1.75rem;
+  }
 }
