@@ -1,99 +1,115 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Habitly - Build better habits</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <h1 class="logo"><span class="logo-icon" aria-hidden="true">🔥</span> Habitly</h1>
-      <p class="today">Friday, 6 November</p>
+      <h1 class="logo">
+        <span class="logo-icon">🔥</span> Habitly
+      </h1>
+      <p class="today" id="today-date">Today</p>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- Summary stats -->
-    <section class="stats" aria-label="Summary">
-      <article class="stat-card">
-        <p class="stat-label">Done today</p>
-        <p class="stat-value">3/5</p>
-      </article>
-      <article class="stat-card">
-        <p class="stat-label">Best streak</p>
-        <p class="stat-value">12 days</p>
-      </article>
-      <article class="stat-card">
-        <p class="stat-label">This week</p>
-        <p class="stat-value">78%</p>
-      </article>
+    <section class="quote-card" aria-label="Daily motivation">
+      <p class="quote-label">✨ DAILY MOTIVATION</p>
+      <p id="quote-text">Loading...</p>
+      <p id="quote-author"></p>
     </section>
 
-    <!-- Habit cards -->
+    <section class="stats" aria-label="Summary">
+
+      <article class="stat-card">
+        <p class="stat-label">Done today</p>
+        <p class="stat-value" id="done-today">0/5</p>
+      </article>
+
+      <article class="stat-card">
+        <p class="stat-label">Total habits</p>
+        <p class="stat-value" id="total-habits">5</p>
+      </article>
+
+      <article class="stat-card">
+        <p class="stat-label">Completion rate</p>
+        <p class="stat-value" id="completion-rate">0%</p>
+      </article>
+
+    </section>
+
+    <section class="add-habit-section">
+
+      <h2 class="section-title">Add a new habit</h2>
+
+      <form id="habit-form">
+
+        <input
+          type="text"
+          id="habit-input"
+          placeholder="Enter your new habit..."
+          maxlength="60"
+          autocomplete="off"
+        >
+
+        <div class="emoji-picker">
+          <span>Choose emoji:</span>
+
+          <button type="button" class="emoji-option selected" data-emoji="💧">💧</button>
+          <button type="button" class="emoji-option" data-emoji="🏃">🏃</button>
+          <button type="button" class="emoji-option" data-emoji="📚">📚</button>
+          <button type="button" class="emoji-option" data-emoji="💻">💻</button>
+          <button type="button" class="emoji-option" data-emoji="🧘">🧘</button>
+          <button type="button" class="emoji-option" data-emoji="❤️">❤️</button>
+          <button type="button" class="emoji-option" data-emoji="🎯">🎯</button>
+          <button type="button" class="emoji-option" data-emoji="🌱">🌱</button>
+        </div>
+
+        <button type="submit" class="btn add-btn">
+          + Add Habit
+        </button>
+
+        <p id="form-message" aria-live="polite"></p>
+
+      </form>
+
+    </section>
+
     <section aria-labelledby="habits-title">
-      <h2 id="habits-title" class="section-title">Your habits</h2>
 
-      <!--
-        WEEK 2: These cards are hard-coded for now.
-        You will replace them with cards drawn by JavaScript
-        from a habits array, then delete this static HTML.
-      -->
+      <h2 id="habits-title" class="section-title">
+        Your habits
+      </h2>
+
       <div class="habit-grid" id="habit-list">
-
-        <article class="habit-card">
-          <div class="habit-emoji" aria-hidden="true">💧</div>
-          <h3 class="habit-name">Drink 8 glasses of water</h3>
-          <p class="habit-streak">🔥 7 days</p>
-          <button class="btn" type="button">Complete</button>
-        </article>
-
-        <article class="habit-card">
-          <div class="habit-emoji" aria-hidden="true">🏃</div>
-          <h3 class="habit-name">Morning run</h3>
-          <p class="habit-streak">🔥 12 days</p>
-          <button class="btn" type="button">Complete</button>
-        </article>
-
-        <article class="habit-card">
-          <div class="habit-emoji" aria-hidden="true">📚</div>
-          <h3 class="habit-name">Read 20 pages</h3>
-          <p class="habit-streak">🔥 4 days</p>
-          <button class="btn" type="button">Complete</button>
-        </article>
-
-        <article class="habit-card">
-          <div class="habit-emoji" aria-hidden="true">💻</div>
-          <h3 class="habit-name">Solve one DSA problem</h3>
-          <p class="habit-streak">🔥 9 days</p>
-          <button class="btn" type="button">Complete</button>
-        </article>
-
-        <article class="habit-card">
-          <div class="habit-emoji" aria-hidden="true">🧘</div>
-          <h3 class="habit-name">10 minutes of meditation</h3>
-          <p class="habit-streak">🔥 2 days</p>
-          <button class="btn" type="button">Complete</button>
-        </article>
-
+        <!-- JavaScript will create habit cards here -->
       </div>
+
     </section>
 
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
-    <p>Built with the CodGen Frontend Internship | <a href="https://codgen.in">codgen.in</a></p>
+    <p>
+      Built with the CodGen Frontend Internship |
+      <a href="https://codgen.in">codgen.in</a>
+    </p>
   </footer>
 
-  <!-- WEEK 2: your JavaScript goes in script.js -->
   <script src="script.js" defer></script>
+
 </body>
 </html>
