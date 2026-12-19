@@ -1,473 +1,499 @@
 
-:root {
-  --navy: #0B1F3A;
-  --teal: #14B8A6;
-  --teal-dark: #0F9488;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --text: #1E293B;
-  --muted: #64748B;
-  --border: #E2E8F0;
-  --danger: #EF4444;
+ // ==========================================
+ // HABITLY - CODGEN WEEK 3
+ // ==========================================
+
+// 1. Date helper
+function getDateNDaysAgo(days) {
+  const date = new Date();
+  date.setHours(12, 0, 0, 0);
+  date.setDate(date.getDate() - days);
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+const today = getDateNDaysAgo(0);
 
-body {
-  font-family: 'Inter', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-}
+// Display today's date
+document.getElementById("today-date").textContent =
+  new Date().toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  });
 
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: auto;
-}
+// 2. Default habits
+const defaultHabits = [
+  { id: 1, name: "Drink 8 glasses of water", emoji: "💧", completedDates: [] },
+  { id: 2, name: "Morning run", emoji: "🏃", completedDates: [] },
+  { id: 3, name: "Read 20 pages", emoji: "📚", completedDates: [] },
+  { id: 4, name: "Solve one DSA problem", emoji: "💻", completedDates: [] },
+  { id: 5, name: "10 minutes of meditation", emoji: "🧘", completedDates: [] }
+];
 
-/* HEADER */
-.site-header {
-  background: var(--navy);
-  color: white;
-  padding: 22px 0;
-}
+// 3. Load habits from localStorage
+function loadHabits() {
+  try {
+    const saved = localStorage.getItem("habitly-habits");
 
-.header-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-}
+    if (saved) {
+      const parsed = JSON.parse(saved);
 
-.logo {
-  font-size: 28px;
-  font-weight: 800;
-}
-
-.today {
-  color: #CBD5E1;
-  font-size: 14px;
-}
-
-/* DAILY QUOTE */
-.quote-card {
-  margin: 30px 0;
-  padding: 28px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #0B1F3A, #164E63);
-  color: white;
-  box-shadow: 0 8px 25px rgba(11,31,58,0.12);
-}
-
-.quote-label {
-  color: #5EEAD4;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
-#quote-text {
-  font-size: 21px;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
-#quote-author {
-  color: #CBD5E1;
-  font-size: 14px;
-}
-
-/* SUMMARY */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin: 25px 0 35px;
-}
-
-.stat-card {
-  background: var(--card);
-  padding: 22px;
-  border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-  border: 1px solid var(--border);
-}
-
-.stat-label {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.stat-value {
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--navy);
-  margin-top: 5px;
-}
-
-/* SECTION TITLE */
-.section-title {
-  font-size: 23px;
-  font-weight: 800;
-  color: var(--navy);
-  margin-bottom: 18px;
-}
-
-/* WEEKLY CHART */
-.chart-section {
-  background: white;
-  padding: 25px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  margin-bottom: 30px;
-}
-
-.chart-description {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: -12px;
-  margin-bottom: 22px;
-}
-
-.chart {
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  gap: 12px;
-  min-height: 190px;
-  padding: 15px 5px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.chart-column {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  height: 180px;
-  gap: 8px;
-}
-
-.bar-value {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.bar-track {
-  width: 100%;
-  max-width: 42px;
-  height: 125px;
-  display: flex;
-  align-items: flex-end;
-  background: #F1F5F9;
-  border-radius: 8px 8px 0 0;
-  overflow: hidden;
-}
-
-.bar-fill {
-  width: 100%;
-  min-height: 0;
-  background: linear-gradient(180deg, #14B8A6, #0F9488);
-  border-radius: 7px 7px 0 0;
-  transition: height 0.3s ease;
-}
-
-.bar-day {
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-/* ADD HABIT */
-.add-habit-section {
-  background: white;
-  padding: 24px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  margin-bottom: 30px;
-}
-
-#habit-form {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-#habit-input {
-  flex: 1;
-  min-width: 180px;
-  padding: 13px 15px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  font-size: 15px;
-  outline: none;
-}
-
-#habit-input:focus {
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(20,184,166,0.12);
-}
-
-/* EMOJI PICKER */
-.emoji-picker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 15px 0;
-}
-
-.emoji-option {
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 9px;
-  padding: 8px 11px;
-  font-size: 21px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.emoji-option:hover,
-.emoji-option.selected {
-  border-color: var(--teal);
-  background: #CCFBF1;
-}
-
-/* BUTTONS */
-.btn {
-  border: none;
-  border-radius: 9px;
-  padding: 12px 18px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.add-btn {
-  background: var(--teal);
-  color: white;
-}
-
-.add-btn:hover {
-  background: var(--teal-dark);
-  transform: translateY(-2px);
-}
-
-#form-message {
-  width: 100%;
-  margin-top: 12px;
-  font-size: 14px;
-}
-
-/* FILTERS */
-.filter-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.filter-btn {
-  padding: 10px 18px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: white;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: white;
-}
-
-/* HABIT CARDS */
-.habit-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin-bottom: 40px;
-}
-
-.habit-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 22px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-  transition: 0.2s;
-}
-
-.habit-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.07);
-}
-
-.habit-card.completed {
-  border-color: var(--teal);
-}
-
-.habit-emoji {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.habit-name {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.habit-streak {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 7px 0 15px;
-}
-
-/* COMPLETE BUTTON */
-.complete-btn {
-  background: var(--teal);
-  color: white;
-  border: none;
-  border-radius: 9px;
-  padding: 12px 18px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  margin-right: 8px;
-  transition: all 0.2s ease;
-}
-
-.complete-btn:hover {
-  background: var(--teal-dark);
-  transform: translateY(-2px);
-}
-
-.complete-btn.is-completed {
-  background: #DCFCE7;
-  color: #166534;
-}
-
-/* DELETE BUTTON */
-.delete-btn {
-  background: #FEE2E2;
-  color: #B91C1C;
-  border: none;
-  border-radius: 9px;
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  margin-left: 5px;
-  transition: all 0.2s ease;
-}
-
-.delete-btn:hover {
-  background: #FECACA;
-  transform: translateY(-2px);
-}
-
-/* EMPTY MESSAGE */
-.empty-message {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 35px 15px;
-  color: var(--muted);
-  background: white;
-  border: 1px dashed #CBD5E1;
-  border-radius: 15px;
-}
-
-/* FOOTER */
-.site-footer {
-  text-align: center;
-  padding: 25px;
-  color: var(--muted);
-  font-size: 13px;
-  border-top: 1px solid var(--border);
-}
-
-.site-footer a {
-  color: var(--teal-dark);
-}
-
-/* TABLET */
-@media (max-width: 768px) {
-  .container {
-    width: 92%;
+      if (
+        Array.isArray(parsed) &&
+        parsed.every(h =>
+          h &&
+          Number.isFinite(h.id) &&
+          typeof h.name === "string" &&
+          typeof h.emoji === "string" &&
+          Array.isArray(h.completedDates)
+        )
+      ) {
+        return parsed;
+      }
+    }
+  } catch (error) {
+    console.error("Error loading habits:", error);
   }
 
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  return defaultHabits.map(h => ({ ...h, completedDates: [] }));
+}
 
-  .habit-grid {
-    grid-template-columns: 1fr;
-  }
+let habits = loadHabits();
+let selectedEmoji = "💧";
+let currentFilter = "all";
 
-  .header-inner {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  #quote-text {
-    font-size: 18px;
+// 4. Save habits
+function saveHabits() {
+  try {
+    localStorage.setItem("habitly-habits", JSON.stringify(habits));
+  } catch (error) {
+    console.error("Error saving habits:", error);
+    showMessage("Could not save data. Check browser storage.", true);
   }
 }
 
-/* MOBILE */
-@media (max-width: 480px) {
-  .stats {
-    grid-template-columns: 1fr;
+// 5. Escape HTML
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// 6. Calculate current streak
+function calculateStreak(habit) {
+  let streak = 0;
+
+  let daysAgo = habit.completedDates.includes(today) ? 0 : 1;
+
+  while (habit.completedDates.includes(getDateNDaysAgo(daysAgo))) {
+    streak++;
+    daysAgo++;
   }
 
-  .quote-card {
-    padding: 20px;
+  return streak;
+}
+
+// 7. Calculate best historical streak
+function calculateBestStreak(habit) {
+  const dates = [...new Set(habit.completedDates)]
+    .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date))
+    .sort();
+
+  let best = 0;
+  let current = 0;
+  let previousDate = null;
+
+  dates.forEach(dateString => {
+    const date = new Date(dateString + "T12:00:00");
+
+    if (previousDate) {
+      const difference =
+        Math.round((date - previousDate) / 86400000);
+
+      if (difference === 1) {
+        current++;
+      } else {
+        current = 1;
+      }
+    } else {
+      current = 1;
+    }
+
+    best = Math.max(best, current);
+    previousDate = date;
+  });
+
+  return best;
+}
+
+// 8. Create habit card
+function createHabitCard(habit) {
+  const completed = habit.completedDates.includes(today);
+  const streak = calculateStreak(habit);
+
+  return `
+    <article class="habit-card ${completed ? "completed" : ""}">
+
+      <div class="habit-emoji">
+        ${escapeHTML(habit.emoji)}
+      </div>
+
+      <h3 class="habit-name">
+        ${escapeHTML(habit.name)}
+      </h3>
+
+      <p class="habit-streak">
+        🔥 ${streak} Day Streak
+        ${completed ? " | ✅ Completed today" : " | ✨ Keep going!"}
+      </p>
+
+      <button
+        class="complete-btn ${completed ? "is-completed" : ""}"
+        data-action="complete"
+        data-id="${habit.id}"
+        type="button"
+      >
+        ${completed ? "✓ Completed" : "Complete"}
+      </button>
+
+      <button
+        class="delete-btn"
+        data-action="delete"
+        data-id="${habit.id}"
+        type="button"
+        aria-label="Delete ${escapeHTML(habit.name)}"
+      >
+        🗑 Delete
+      </button>
+
+    </article>
+  `;
+}
+
+// 9. Render habits with filters
+function renderHabits() {
+  const habitList = document.getElementById("habit-list");
+
+  let filteredHabits = habits;
+
+  if (currentFilter === "done") {
+    filteredHabits = habits.filter(h =>
+      h.completedDates.includes(today)
+    );
   }
 
-  .add-habit-section,
-  .chart-section {
-    padding: 17px;
+  if (currentFilter === "pending") {
+    filteredHabits = habits.filter(h =>
+      !h.completedDates.includes(today)
+    );
   }
 
-  #habit-form {
-    flex-direction: column;
+  if (filteredHabits.length === 0) {
+    let message = "🌱 No habits yet! Add your first habit above.";
+
+    if (habits.length > 0 && currentFilter === "done") {
+      message = "No habits completed today yet.";
+    }
+
+    if (habits.length > 0 && currentFilter === "pending") {
+      message = "🎉 All habits completed today!";
+    }
+
+    habitList.innerHTML = `
+      <p class="empty-message">${message}</p>
+    `;
+  } else {
+    habitList.innerHTML = filteredHabits.map(createHabitCard).join("");
   }
 
-  #habit-input,
-  .add-btn {
-    width: 100%;
+  updateSummary();
+  updateWeeklyChart();
+}
+
+// 10. Update summary statistics
+function updateSummary() {
+  const completedCount = habits.filter(h =>
+    h.completedDates.includes(today)
+  ).length;
+
+  const total = habits.length;
+
+  document.getElementById("done-today").textContent =
+    `${completedCount}/${total}`;
+
+  document.getElementById("total-habits").textContent = total;
+
+  const rate = total === 0
+    ? 0
+    : Math.round((completedCount / total) * 100);
+
+  document.getElementById("completion-rate").textContent =
+    `${rate}%`;
+
+  // Best streak across all habits
+  const bestStreak = habits.reduce((best, habit) =>
+    Math.max(best, calculateBestStreak(habit)), 0
+  );
+
+  document.getElementById("best-streak").textContent =
+    `${bestStreak} days`;
+
+  // Weekly completion rate
+  let weeklyCompleted = 0;
+
+  habits.forEach(habit => {
+    for (let i = 0; i < 7; i++) {
+      if (habit.completedDates.includes(getDateNDaysAgo(i))) {
+        weeklyCompleted++;
+      }
+    }
+  });
+
+  const possibleCompletions = total * 7;
+
+  const weeklyRate = possibleCompletions === 0
+    ? 0
+    : Math.round((weeklyCompleted / possibleCompletions) * 100);
+
+  document.getElementById("weekly-rate").textContent =
+    `${weeklyRate}%`;
+}
+
+// 11. Weekly bar chart
+function updateWeeklyChart() {
+  const chart = document.getElementById("weekly-chart");
+
+  const days = [];
+
+  for (let i = 6; i >= 0; i--) {
+    const dateString = getDateNDaysAgo(i);
+
+    const completedCount = habits.filter(h =>
+      h.completedDates.includes(dateString)
+    ).length;
+
+    const date = new Date(dateString + "T12:00:00");
+
+    const dayName = date.toLocaleDateString("en-IN", {
+      weekday: "short"
+    });
+
+    days.push({
+      name: dayName,
+      count: completedCount
+    });
   }
 
-  .habit-card {
-    padding: 18px;
+  const maxCount = Math.max(
+    1,
+    habits.length,
+    ...days.map(day => day.count)
+  );
+
+  chart.innerHTML = days.map(day => {
+    const height = habits.length === 0
+      ? 0
+      : (day.count / maxCount) * 100;
+
+    return `
+      <div class="chart-column">
+
+        <span class="bar-value">${day.count}</span>
+
+        <div class="bar-track">
+          <div
+            class="bar-fill"
+            style="height: ${height}%"
+            title="${day.count} completed"
+          ></div>
+        </div>
+
+        <span class="bar-day">${day.name}</span>
+
+      </div>
+    `;
+  }).join("");
+}
+
+// 12. Show messages
+function showMessage(message, isError = false) {
+  const messageBox = document.getElementById("form-message");
+
+  messageBox.textContent = message;
+  messageBox.style.color = isError ? "#dc2626" : "#0F9488";
+}
+
+// 13. Add a new habit
+document.getElementById("habit-form").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("habit-input");
+  const name = input.value.trim();
+
+  if (!name) {
+    showMessage("Please enter a habit name.", true);
+    input.focus();
+    return;
   }
 
-  .complete-btn,
-  .delete-btn {
-    padding: 11px 14px;
-    font-size: 13px;
+  const duplicate = habits.some(h =>
+    h.name.toLowerCase() === name.toLowerCase()
+  );
+
+  if (duplicate) {
+    showMessage("This habit already exists!", true);
+    return;
   }
 
-  .chart {
-    gap: 5px;
+  habits.push({
+    id: Date.now(),
+    name: name,
+    emoji: selectedEmoji,
+    completedDates: []
+  });
+
+  saveHabits();
+  renderHabits();
+
+  input.value = "";
+  selectedEmoji = "💧";
+
+  document.querySelectorAll(".emoji-option").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      button.dataset.emoji === selectedEmoji
+    );
+  });
+
+  showMessage("Your new habit was added successfully! 🎉");
+});
+
+// 14. Emoji selection
+document.querySelectorAll(".emoji-option").forEach(button => {
+  button.addEventListener("click", function() {
+    selectedEmoji = this.dataset.emoji;
+
+    document.querySelectorAll(".emoji-option").forEach(item => {
+      item.classList.remove("selected");
+    });
+
+    this.classList.add("selected");
+  });
+});
+
+// 15. Complete and delete habits
+document.getElementById("habit-list").addEventListener("click", function(event) {
+  const button = event.target.closest("button[data-action]");
+
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+  const action = button.dataset.action;
+
+  const habit = habits.find(h => h.id === id);
+
+  if (!habit) return;
+
+  if (action === "complete") {
+    const index = habit.completedDates.indexOf(today);
+
+    if (index === -1) {
+      habit.completedDates.push(today);
+    } else {
+      habit.completedDates.splice(index, 1);
+    }
+
+    saveHabits();
+    renderHabits();
   }
 
-  .bar-day {
-    font-size: 10px;
+  if (action === "delete") {
+    const confirmDelete = confirm(
+      `Are you sure you want to delete "${habit.name}"?`
+    );
+
+    if (confirmDelete) {
+      habits = habits.filter(h => h.id !== id);
+
+      saveHabits();
+      renderHabits();
+    }
+  }
+});
+
+// 16. Filter buttons
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", function() {
+    currentFilter = this.dataset.filter;
+
+    document.querySelectorAll(".filter-btn").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    this.classList.add("active");
+
+    renderHabits();
+  });
+});
+
+// 17. Daily Quote API
+async function loadDailyQuote() {
+  const quoteText = document.getElementById("quote-text");
+  const quoteAuthor = document.getElementById("quote-author");
+
+  quoteText.textContent = "Loading...";
+  quoteAuthor.textContent = "";
+
+  try {
+    const response = await fetch(
+      "https://dummyjson.com/quotes/random"
+    );
+
+    if (!response.ok) {
+      throw new Error("Quote API failed");
+    }
+
+    const data = await response.json();
+
+    quoteText.textContent = `"${data.quote}"`;
+    quoteAuthor.textContent = `— ${data.author}`;
+
+  } catch (error) {
+    console.error("Quote error:", error);
+
+    const fallbackQuotes = [
+      {
+        quote: "Small steps every day lead to big results.",
+        author: "Unknown"
+      },
+      {
+        quote: "Success is the sum of small efforts repeated daily.",
+        author: "Robert Collier"
+      },
+      {
+        quote: "Great things are done by a series of small things brought together.",
+        author: "Vincent van Gogh"
+      }
+    ];
+
+    const quote = fallbackQuotes[
+      Math.floor(Math.random() * fallbackQuotes.length)
+    ];
+
+    quoteText.textContent = `"${quote.quote}"`;
+    quoteAuthor.textContent = `— ${quote.author}`;
   }
 }
+
+// 18. Start Habitly
+renderHabits();
+loadDailyQuote();
