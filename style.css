@@ -119,6 +119,73 @@ body {
   margin-bottom: 18px;
 }
 
+/* WEEKLY CHART */
+.chart-section {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+
+.chart-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: -12px;
+  margin-bottom: 22px;
+}
+
+.chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 12px;
+  min-height: 190px;
+  padding: 15px 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.chart-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 180px;
+  gap: 8px;
+}
+
+.bar-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.bar-track {
+  width: 100%;
+  max-width: 42px;
+  height: 125px;
+  display: flex;
+  align-items: flex-end;
+  background: #F1F5F9;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 100%;
+  min-height: 0;
+  background: linear-gradient(180deg, #14B8A6, #0F9488);
+  border-radius: 7px 7px 0 0;
+  transition: height 0.3s ease;
+}
+
+.bar-day {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
 /* ADD HABIT */
 .add-habit-section {
   background: white;
@@ -196,8 +263,36 @@ body {
 }
 
 #form-message {
+  width: 100%;
   margin-top: 12px;
   font-size: 14px;
+}
+
+/* FILTERS */
+.filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
 }
 
 /* HABIT CARDS */
@@ -306,6 +401,10 @@ body {
   border-top: 1px solid var(--border);
 }
 
+.site-footer a {
+  color: var(--teal-dark);
+}
+
 /* TABLET */
 @media (max-width: 768px) {
   .container {
@@ -313,7 +412,7 @@ body {
   }
 
   .stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .habit-grid {
@@ -332,11 +431,16 @@ body {
 
 /* MOBILE */
 @media (max-width: 480px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
   .quote-card {
     padding: 20px;
   }
 
-  .add-habit-section {
+  .add-habit-section,
+  .chart-section {
     padding: 17px;
   }
 
@@ -357,5 +461,13 @@ body {
   .delete-btn {
     padding: 11px 14px;
     font-size: 13px;
+  }
+
+  .chart {
+    gap: 5px;
+  }
+
+  .bar-day {
+    font-size: 10px;
   }
 }
